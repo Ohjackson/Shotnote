@@ -1,0 +1,820 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0ABF84E4AFBCF873D919CC11 /* ThumbnailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FED4DAA52766F953B6A5751 /* ThumbnailView.swift */; };
+		1212DAF0C1BA5C1871CF8841 /* LibraryModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1145128C1351090636C57627 /* LibraryModel.swift */; };
+		13601A400704526E65E69E0A /* ShotnoteApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7C519C2DEF13B6180A6D9AA /* ShotnoteApp.swift */; };
+		14954240F6E2F2184C9AF099 /* AppEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96AA709EC8BE8AB490016C21 /* AppEnvironment.swift */; };
+		14F837CD8717AEB889D24AA7 /* ImageCodec.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E9237675CEA7FDFAE8B7C7B /* ImageCodec.swift */; };
+		1D55E9F73086CF66540C8B2D /* ThumbnailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FED4DAA52766F953B6A5751 /* ThumbnailView.swift */; };
+		297AD35F938DEBF16A1CD5D4 /* ThumbnailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FED4DAA52766F953B6A5751 /* ThumbnailView.swift */; };
+		29F8DDFE35A5EF5E2F44A756 /* Note.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F1461EBAFD3BE9569CA8571 /* Note.swift */; };
+		2A10102328A5151B35C060C3 /* PromptBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88F4093D4037496AFE26F471 /* PromptBuilder.swift */; };
+		2D881CD0AB91FA2681C37964 /* SyncEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = EABE9AC9EFEEA733D9E59B3C /* SyncEngine.swift */; };
+		31F4E1DB646EA0CE4B83FC50 /* ThumbnailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FED4DAA52766F953B6A5751 /* ThumbnailView.swift */; };
+		3A1AC9937F2E63E1FFD2581A /* SyncMerge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9EDEF913D93E8970A5E320AA /* SyncMerge.swift */; };
+		42330C0A01E8012B7A239411 /* NoteListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C44127B48321109A73404A6 /* NoteListView.swift */; };
+		45C47AEE92299301F0375BE1 /* SyncMerge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9EDEF913D93E8970A5E320AA /* SyncMerge.swift */; };
+		46D27275F0E155B5F4A32800 /* Note.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F1461EBAFD3BE9569CA8571 /* Note.swift */; };
+		4CE8E952DC7449841FDB989F /* SyncEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = EABE9AC9EFEEA733D9E59B3C /* SyncEngine.swift */; };
+		5433787759E1B9903063512E /* LibraryModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1145128C1351090636C57627 /* LibraryModel.swift */; };
+		54C1DF0A267A348745BBC4F3 /* ComposeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2200D8C01E00D81CBD36E2EB /* ComposeView.swift */; };
+		5820268FC8E8D0E85DED2B3B /* NoteRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67B11A51951B4C2D0715FCA6 /* NoteRecord.swift */; };
+		58C6C2045AFF62373B4FF129 /* ShareViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 264CB9581901203881A39C67 /* ShareViewController.swift */; };
+		5A099445DCB757E570A711F7 /* NoteStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D629EE074A09C718BEFC932 /* NoteStoreTests.swift */; };
+		5D85B6A1D9A874653F4B6580 /* PromptBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88F4093D4037496AFE26F471 /* PromptBuilder.swift */; };
+		5DB19E7CC460DD7332D88A84 /* ImageCodec.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E9237675CEA7FDFAE8B7C7B /* ImageCodec.swift */; };
+		63F99D5C11FBC72CCE107B8C /* FormattingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF131EACE570E18F6076F45F /* FormattingTests.swift */; };
+		651CB62F1F0F1DE0ABD69717 /* ShotnoteShare.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 988CF649783E72BADF09B4C6 /* ShotnoteShare.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		66B7766B960B5689D6CC73E2 /* SyncStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64F687CFA5025512057DE15C /* SyncStatus.swift */; };
+		68A2133D764D16F01966E160 /* SyncStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64F687CFA5025512057DE15C /* SyncStatus.swift */; };
+		6E5C45A064C99283F7A60E25 /* NoteStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC7DFD60DE9C2344D781089E /* NoteStore.swift */; };
+		6E7D6ED1C5BC0DB6CFD398B0 /* Note.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F1461EBAFD3BE9569CA8571 /* Note.swift */; };
+		6FB4FDECC6A0AA90038E7E46 /* ImageCodec.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E9237675CEA7FDFAE8B7C7B /* ImageCodec.swift */; };
+		6FBE658445D7EE76C4E36124 /* PromptBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88F4093D4037496AFE26F471 /* PromptBuilder.swift */; };
+		6FF9EFCC1CE1DDC179F60953 /* AppEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96AA709EC8BE8AB490016C21 /* AppEnvironment.swift */; };
+		7687DE0F5B346DDA988AD37B /* SyncMerge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9EDEF913D93E8970A5E320AA /* SyncMerge.swift */; };
+		7BA4BB72C7F6A74A22C2E94F /* SyncStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64F687CFA5025512057DE15C /* SyncStatus.swift */; };
+		7D0E7CF731DD947F475A0227 /* ComposeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2200D8C01E00D81CBD36E2EB /* ComposeView.swift */; };
+		7F1137BFA5BE714C1A8CA904 /* SyncMerge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9EDEF913D93E8970A5E320AA /* SyncMerge.swift */; };
+		809E3A6B1068A030CC9A5489 /* NoteRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67B11A51951B4C2D0715FCA6 /* NoteRecord.swift */; };
+		866231303375A1F053CBECD3 /* NoteRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67B11A51951B4C2D0715FCA6 /* NoteRecord.swift */; };
+		8AF192A30EF02142C5DBA199 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4EB3D0532E19E4823F8ADCCF /* Assets.xcassets */; };
+		8B437087A47A370325A202B1 /* MainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E741E1A0A46E10F2453640BA /* MainView.swift */; };
+		8F5D9A8BFF65FD3D400BC389 /* TestSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2ABFCE9EF0496C9C493C42F /* TestSupport.swift */; };
+		901964442FD440A6DC5FC682 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 2E5BE5ACBDC0C5835C2F84C9 /* Assets.xcassets */; };
+		AA637B3332357B33424CF30F /* Note.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F1461EBAFD3BE9569CA8571 /* Note.swift */; };
+		AE81405FB9DE25214978C6EE /* TimeText.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0817223761022708C19E8771 /* TimeText.swift */; };
+		C4031A76906496E45E55EC71 /* PasteboardWriter.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4F0C09086092B5CC767FEE3 /* PasteboardWriter.swift */; };
+		C49D3382C1D39308BF2E239E /* NoteStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC7DFD60DE9C2344D781089E /* NoteStore.swift */; };
+		C9A22E1AF348A7D60D63FB46 /* PromptBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88F4093D4037496AFE26F471 /* PromptBuilder.swift */; };
+		D06804D41F43EC2A3B1F6EA2 /* TimeText.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0817223761022708C19E8771 /* TimeText.swift */; };
+		D13F0CCF49D84AE1E876B8D6 /* AppEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96AA709EC8BE8AB490016C21 /* AppEnvironment.swift */; };
+		D44838401625F18C23289308 /* LibraryModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1145128C1351090636C57627 /* LibraryModel.swift */; };
+		D5E56A566E0DA7F568B6D405 /* ShotnoteMacApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB978F0F7B585E00FD5A3538 /* ShotnoteMacApp.swift */; };
+		DA96FBF4C8F1E856BBDD0969 /* NoteStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC7DFD60DE9C2344D781089E /* NoteStore.swift */; };
+		DBBC1662BEA6632BC63ED981 /* SyncStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64F687CFA5025512057DE15C /* SyncStatus.swift */; };
+		DD1AAB6477DF53C2279730AD /* SyncEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = EABE9AC9EFEEA733D9E59B3C /* SyncEngine.swift */; };
+		E1847E30D583ED0E5EED72D6 /* TimeText.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0817223761022708C19E8771 /* TimeText.swift */; };
+		E6904F7C881628DA63E753B6 /* SharedImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = EBF30F9F8F6C409A88B94420 /* SharedImage.swift */; };
+		E78315338F9D2B1B614E2DBB /* ShareUploader.swift in Sources */ = {isa = PBXBuildFile; fileRef = D08587DBCFA269F9ABC344AD /* ShareUploader.swift */; };
+		EB23ED30DD116E3811EEAABF /* PasteboardWriter.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4F0C09086092B5CC767FEE3 /* PasteboardWriter.swift */; };
+		EB8B2FE101EC824DF543732D /* ComposeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2200D8C01E00D81CBD36E2EB /* ComposeView.swift */; };
+		EBE0365CA8FECAAFB671B2B7 /* NoteRecordTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBC5844DAE2719600C8BA0D8 /* NoteRecordTests.swift */; };
+		EFAD27AD50CC4281DD87D0DC /* NoteStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC7DFD60DE9C2344D781089E /* NoteStore.swift */; };
+		F20A564B8F4E32E1CABF3622 /* NoteRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67B11A51951B4C2D0715FCA6 /* NoteRecord.swift */; };
+		F54520DB4F3475801EEA2CDB /* TimeText.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0817223761022708C19E8771 /* TimeText.swift */; };
+		F83D53C0C3177CC263D20C96 /* PasteboardWriterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69418B7B26AFC9E30546885D /* PasteboardWriterTests.swift */; };
+		F9248BA7625C86091E5DAB1C /* AppEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96AA709EC8BE8AB490016C21 /* AppEnvironment.swift */; };
+		FCB90DDDFEE58F3F23F72749 /* SyncMergeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E47BEF017A25CAF92C327F09 /* SyncMergeTests.swift */; };
+		FD95582901DAD73F19C1636A /* ImageCodec.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E9237675CEA7FDFAE8B7C7B /* ImageCodec.swift */; };
+		FD98FBF0BFD19F42651748E8 /* ComposeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2200D8C01E00D81CBD36E2EB /* ComposeView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		457849E6D781AF6F54863711 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 9F4668149019AFA00D02477A /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F49E49372132E8AE05B9F611;
+			remoteInfo = ShotnoteShare;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		F4027CE1699DABD50ADD9446 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				651CB62F1F0F1DE0ABD69717 /* ShotnoteShare.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		06D99F2CDE4AD97C39321C3F /* ShotnoteShare.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ShotnoteShare.entitlements; sourceTree = "<group>"; };
+		0817223761022708C19E8771 /* TimeText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimeText.swift; sourceTree = "<group>"; };
+		1145128C1351090636C57627 /* LibraryModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryModel.swift; sourceTree = "<group>"; };
+		1258AF4E3DC87D329096F04D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		2200D8C01E00D81CBD36E2EB /* ComposeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComposeView.swift; sourceTree = "<group>"; };
+		264CB9581901203881A39C67 /* ShareViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareViewController.swift; sourceTree = "<group>"; };
+		2E5BE5ACBDC0C5835C2F84C9 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		3A8B959F6727199A470345F4 /* ShotnoteTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ShotnoteTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		4EB3D0532E19E4823F8ADCCF /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		57B249ABAFB2B2301AF3D3C6 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		5F1461EBAFD3BE9569CA8571 /* Note.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Note.swift; sourceTree = "<group>"; };
+		64F687CFA5025512057DE15C /* SyncStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncStatus.swift; sourceTree = "<group>"; };
+		67B11A51951B4C2D0715FCA6 /* NoteRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoteRecord.swift; sourceTree = "<group>"; };
+		69418B7B26AFC9E30546885D /* PasteboardWriterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasteboardWriterTests.swift; sourceTree = "<group>"; };
+		6B8BA76B2DB5716A664595A3 /* Shotnote.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Shotnote.entitlements; sourceTree = "<group>"; };
+		6D629EE074A09C718BEFC932 /* NoteStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoteStoreTests.swift; sourceTree = "<group>"; };
+		7E9237675CEA7FDFAE8B7C7B /* ImageCodec.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageCodec.swift; sourceTree = "<group>"; };
+		7FED4DAA52766F953B6A5751 /* ThumbnailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThumbnailView.swift; sourceTree = "<group>"; };
+		88F4093D4037496AFE26F471 /* PromptBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PromptBuilder.swift; sourceTree = "<group>"; };
+		8C44127B48321109A73404A6 /* NoteListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoteListView.swift; sourceTree = "<group>"; };
+		96AA709EC8BE8AB490016C21 /* AppEnvironment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppEnvironment.swift; sourceTree = "<group>"; };
+		96ECE5F8F51648897CADDBAF /* ShotnoteMac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ShotnoteMac.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		988CF649783E72BADF09B4C6 /* ShotnoteShare.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = ShotnoteShare.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		9EDEF913D93E8970A5E320AA /* SyncMerge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncMerge.swift; sourceTree = "<group>"; };
+		A2ABFCE9EF0496C9C493C42F /* TestSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestSupport.swift; sourceTree = "<group>"; };
+		AF6DD0A4B4ADC22EECE95A44 /* Shotnote.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Shotnote.entitlements; sourceTree = "<group>"; };
+		B481E6EBB117D256E06D7694 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		B4F0C09086092B5CC767FEE3 /* PasteboardWriter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasteboardWriter.swift; sourceTree = "<group>"; };
+		BC7DFD60DE9C2344D781089E /* NoteStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoteStore.swift; sourceTree = "<group>"; };
+		CA576B62E9CC6F73C8A79BB6 /* ShotnotePhone.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = ShotnotePhone.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		CB978F0F7B585E00FD5A3538 /* ShotnoteMacApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShotnoteMacApp.swift; sourceTree = "<group>"; };
+		CBC5844DAE2719600C8BA0D8 /* NoteRecordTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoteRecordTests.swift; sourceTree = "<group>"; };
+		CF131EACE570E18F6076F45F /* FormattingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FormattingTests.swift; sourceTree = "<group>"; };
+		D08587DBCFA269F9ABC344AD /* ShareUploader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareUploader.swift; sourceTree = "<group>"; };
+		D7C519C2DEF13B6180A6D9AA /* ShotnoteApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShotnoteApp.swift; sourceTree = "<group>"; };
+		E47BEF017A25CAF92C327F09 /* SyncMergeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncMergeTests.swift; sourceTree = "<group>"; };
+		E741E1A0A46E10F2453640BA /* MainView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainView.swift; sourceTree = "<group>"; };
+		EABE9AC9EFEEA733D9E59B3C /* SyncEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncEngine.swift; sourceTree = "<group>"; };
+		EBF30F9F8F6C409A88B94420 /* SharedImage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedImage.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		18EFB696F134A19EE6161339 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				1145128C1351090636C57627 /* LibraryModel.swift */,
+				EABE9AC9EFEEA733D9E59B3C /* SyncEngine.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		6E61E303FD9CA4652BE0DFAE /* Mac */ = {
+			isa = PBXGroup;
+			children = (
+				2E5BE5ACBDC0C5835C2F84C9 /* Assets.xcassets */,
+				1258AF4E3DC87D329096F04D /* Info.plist */,
+				E741E1A0A46E10F2453640BA /* MainView.swift */,
+				B4F0C09086092B5CC767FEE3 /* PasteboardWriter.swift */,
+				6B8BA76B2DB5716A664595A3 /* Shotnote.entitlements */,
+				CB978F0F7B585E00FD5A3538 /* ShotnoteMacApp.swift */,
+			);
+			path = Mac;
+			sourceTree = "<group>";
+		};
+		90BCBC9FF2BC21F183079D21 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				CF131EACE570E18F6076F45F /* FormattingTests.swift */,
+				CBC5844DAE2719600C8BA0D8 /* NoteRecordTests.swift */,
+				6D629EE074A09C718BEFC932 /* NoteStoreTests.swift */,
+				69418B7B26AFC9E30546885D /* PasteboardWriterTests.swift */,
+				E47BEF017A25CAF92C327F09 /* SyncMergeTests.swift */,
+				A2ABFCE9EF0496C9C493C42F /* TestSupport.swift */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		B851E28F7BAC81FF3B6A92EA = {
+			isa = PBXGroup;
+			children = (
+				6E61E303FD9CA4652BE0DFAE /* Mac */,
+				BC4B081E2428BD0C34EA8AD0 /* Phone */,
+				E5093A05BF0CB3C48B1769EF /* Share */,
+				B9747AEB15598338AAD4C1B7 /* Shared */,
+				90BCBC9FF2BC21F183079D21 /* Tests */,
+				F9CA888F8A151AA29F2D2879 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		B9747AEB15598338AAD4C1B7 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				96AA709EC8BE8AB490016C21 /* AppEnvironment.swift */,
+				2200D8C01E00D81CBD36E2EB /* ComposeView.swift */,
+				7E9237675CEA7FDFAE8B7C7B /* ImageCodec.swift */,
+				5F1461EBAFD3BE9569CA8571 /* Note.swift */,
+				67B11A51951B4C2D0715FCA6 /* NoteRecord.swift */,
+				BC7DFD60DE9C2344D781089E /* NoteStore.swift */,
+				88F4093D4037496AFE26F471 /* PromptBuilder.swift */,
+				9EDEF913D93E8970A5E320AA /* SyncMerge.swift */,
+				64F687CFA5025512057DE15C /* SyncStatus.swift */,
+				7FED4DAA52766F953B6A5751 /* ThumbnailView.swift */,
+				0817223761022708C19E8771 /* TimeText.swift */,
+				18EFB696F134A19EE6161339 /* App */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		BC4B081E2428BD0C34EA8AD0 /* Phone */ = {
+			isa = PBXGroup;
+			children = (
+				4EB3D0532E19E4823F8ADCCF /* Assets.xcassets */,
+				57B249ABAFB2B2301AF3D3C6 /* Info.plist */,
+				8C44127B48321109A73404A6 /* NoteListView.swift */,
+				AF6DD0A4B4ADC22EECE95A44 /* Shotnote.entitlements */,
+				D7C519C2DEF13B6180A6D9AA /* ShotnoteApp.swift */,
+			);
+			path = Phone;
+			sourceTree = "<group>";
+		};
+		E5093A05BF0CB3C48B1769EF /* Share */ = {
+			isa = PBXGroup;
+			children = (
+				B481E6EBB117D256E06D7694 /* Info.plist */,
+				EBF30F9F8F6C409A88B94420 /* SharedImage.swift */,
+				D08587DBCFA269F9ABC344AD /* ShareUploader.swift */,
+				264CB9581901203881A39C67 /* ShareViewController.swift */,
+				06D99F2CDE4AD97C39321C3F /* ShotnoteShare.entitlements */,
+			);
+			path = Share;
+			sourceTree = "<group>";
+		};
+		F9CA888F8A151AA29F2D2879 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				96ECE5F8F51648897CADDBAF /* ShotnoteMac.app */,
+				CA576B62E9CC6F73C8A79BB6 /* ShotnotePhone.app */,
+				988CF649783E72BADF09B4C6 /* ShotnoteShare.appex */,
+				3A8B959F6727199A470345F4 /* ShotnoteTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		35229F17282003945C0D0C43 /* ShotnoteMac */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E299A140221032F3751D2EF5 /* Build configuration list for PBXNativeTarget "ShotnoteMac" */;
+			buildPhases = (
+				22E83D0E6052CD35843DFAC3 /* Sources */,
+				721B5137D5BBBF58F3FB8304 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ShotnoteMac;
+			packageProductDependencies = (
+			);
+			productName = ShotnoteMac;
+			productReference = 96ECE5F8F51648897CADDBAF /* ShotnoteMac.app */;
+			productType = "com.apple.product-type.application";
+		};
+		C33F421F5AA5315AA57393FA /* ShotnoteTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 451B4894851061F88E934493 /* Build configuration list for PBXNativeTarget "ShotnoteTests" */;
+			buildPhases = (
+				AB13615D104876C150233D4D /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ShotnoteTests;
+			packageProductDependencies = (
+			);
+			productName = ShotnoteTests;
+			productReference = 3A8B959F6727199A470345F4 /* ShotnoteTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		F49E49372132E8AE05B9F611 /* ShotnoteShare */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2B1539222B6DDCB5789BEA12 /* Build configuration list for PBXNativeTarget "ShotnoteShare" */;
+			buildPhases = (
+				1FC7192846D4C137B7FCD3D4 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ShotnoteShare;
+			packageProductDependencies = (
+			);
+			productName = ShotnoteShare;
+			productReference = 988CF649783E72BADF09B4C6 /* ShotnoteShare.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		FE09A29242D42589C587B54A /* ShotnotePhone */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7A9B3BBCE41AB7D97383B656 /* Build configuration list for PBXNativeTarget "ShotnotePhone" */;
+			buildPhases = (
+				63B5C3CB9ABC41D64A87F281 /* Sources */,
+				E0C65967BE0C8345FB87C1AD /* Resources */,
+				F4027CE1699DABD50ADD9446 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				190A610D355A30A4E3791B28 /* PBXTargetDependency */,
+			);
+			name = ShotnotePhone;
+			packageProductDependencies = (
+			);
+			productName = ShotnotePhone;
+			productReference = CA576B62E9CC6F73C8A79BB6 /* ShotnotePhone.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		9F4668149019AFA00D02477A /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					35229F17282003945C0D0C43 = {
+						DevelopmentTeam = 5UQJWXQTJD;
+						ProvisioningStyle = Automatic;
+					};
+					C33F421F5AA5315AA57393FA = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
+					F49E49372132E8AE05B9F611 = {
+						DevelopmentTeam = 5UQJWXQTJD;
+						ProvisioningStyle = Automatic;
+					};
+					FE09A29242D42589C587B54A = {
+						DevelopmentTeam = 5UQJWXQTJD;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 18CE29EE5C45D1B6D2ACEDD5 /* Build configuration list for PBXProject "Shotnote" */;
+			developmentRegion = ko;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				ko,
+			);
+			mainGroup = B851E28F7BAC81FF3B6A92EA;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = F9CA888F8A151AA29F2D2879 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				FE09A29242D42589C587B54A /* ShotnotePhone */,
+				F49E49372132E8AE05B9F611 /* ShotnoteShare */,
+				35229F17282003945C0D0C43 /* ShotnoteMac */,
+				C33F421F5AA5315AA57393FA /* ShotnoteTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		721B5137D5BBBF58F3FB8304 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				901964442FD440A6DC5FC682 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E0C65967BE0C8345FB87C1AD /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8AF192A30EF02142C5DBA199 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		1FC7192846D4C137B7FCD3D4 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6FF9EFCC1CE1DDC179F60953 /* AppEnvironment.swift in Sources */,
+				EB8B2FE101EC824DF543732D /* ComposeView.swift in Sources */,
+				6FB4FDECC6A0AA90038E7E46 /* ImageCodec.swift in Sources */,
+				6E7D6ED1C5BC0DB6CFD398B0 /* Note.swift in Sources */,
+				5820268FC8E8D0E85DED2B3B /* NoteRecord.swift in Sources */,
+				C49D3382C1D39308BF2E239E /* NoteStore.swift in Sources */,
+				5D85B6A1D9A874653F4B6580 /* PromptBuilder.swift in Sources */,
+				E78315338F9D2B1B614E2DBB /* ShareUploader.swift in Sources */,
+				58C6C2045AFF62373B4FF129 /* ShareViewController.swift in Sources */,
+				E6904F7C881628DA63E753B6 /* SharedImage.swift in Sources */,
+				7687DE0F5B346DDA988AD37B /* SyncMerge.swift in Sources */,
+				66B7766B960B5689D6CC73E2 /* SyncStatus.swift in Sources */,
+				31F4E1DB646EA0CE4B83FC50 /* ThumbnailView.swift in Sources */,
+				E1847E30D583ED0E5EED72D6 /* TimeText.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		22E83D0E6052CD35843DFAC3 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				14954240F6E2F2184C9AF099 /* AppEnvironment.swift in Sources */,
+				FD98FBF0BFD19F42651748E8 /* ComposeView.swift in Sources */,
+				FD95582901DAD73F19C1636A /* ImageCodec.swift in Sources */,
+				D44838401625F18C23289308 /* LibraryModel.swift in Sources */,
+				8B437087A47A370325A202B1 /* MainView.swift in Sources */,
+				29F8DDFE35A5EF5E2F44A756 /* Note.swift in Sources */,
+				866231303375A1F053CBECD3 /* NoteRecord.swift in Sources */,
+				EFAD27AD50CC4281DD87D0DC /* NoteStore.swift in Sources */,
+				EB23ED30DD116E3811EEAABF /* PasteboardWriter.swift in Sources */,
+				C9A22E1AF348A7D60D63FB46 /* PromptBuilder.swift in Sources */,
+				D5E56A566E0DA7F568B6D405 /* ShotnoteMacApp.swift in Sources */,
+				2D881CD0AB91FA2681C37964 /* SyncEngine.swift in Sources */,
+				45C47AEE92299301F0375BE1 /* SyncMerge.swift in Sources */,
+				68A2133D764D16F01966E160 /* SyncStatus.swift in Sources */,
+				0ABF84E4AFBCF873D919CC11 /* ThumbnailView.swift in Sources */,
+				F54520DB4F3475801EEA2CDB /* TimeText.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		63B5C3CB9ABC41D64A87F281 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D13F0CCF49D84AE1E876B8D6 /* AppEnvironment.swift in Sources */,
+				54C1DF0A267A348745BBC4F3 /* ComposeView.swift in Sources */,
+				14F837CD8717AEB889D24AA7 /* ImageCodec.swift in Sources */,
+				5433787759E1B9903063512E /* LibraryModel.swift in Sources */,
+				46D27275F0E155B5F4A32800 /* Note.swift in Sources */,
+				42330C0A01E8012B7A239411 /* NoteListView.swift in Sources */,
+				F20A564B8F4E32E1CABF3622 /* NoteRecord.swift in Sources */,
+				6E5C45A064C99283F7A60E25 /* NoteStore.swift in Sources */,
+				6FBE658445D7EE76C4E36124 /* PromptBuilder.swift in Sources */,
+				13601A400704526E65E69E0A /* ShotnoteApp.swift in Sources */,
+				DD1AAB6477DF53C2279730AD /* SyncEngine.swift in Sources */,
+				7F1137BFA5BE714C1A8CA904 /* SyncMerge.swift in Sources */,
+				DBBC1662BEA6632BC63ED981 /* SyncStatus.swift in Sources */,
+				1D55E9F73086CF66540C8B2D /* ThumbnailView.swift in Sources */,
+				D06804D41F43EC2A3B1F6EA2 /* TimeText.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AB13615D104876C150233D4D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F9248BA7625C86091E5DAB1C /* AppEnvironment.swift in Sources */,
+				7D0E7CF731DD947F475A0227 /* ComposeView.swift in Sources */,
+				63F99D5C11FBC72CCE107B8C /* FormattingTests.swift in Sources */,
+				5DB19E7CC460DD7332D88A84 /* ImageCodec.swift in Sources */,
+				1212DAF0C1BA5C1871CF8841 /* LibraryModel.swift in Sources */,
+				AA637B3332357B33424CF30F /* Note.swift in Sources */,
+				809E3A6B1068A030CC9A5489 /* NoteRecord.swift in Sources */,
+				EBE0365CA8FECAAFB671B2B7 /* NoteRecordTests.swift in Sources */,
+				DA96FBF4C8F1E856BBDD0969 /* NoteStore.swift in Sources */,
+				5A099445DCB757E570A711F7 /* NoteStoreTests.swift in Sources */,
+				C4031A76906496E45E55EC71 /* PasteboardWriter.swift in Sources */,
+				F83D53C0C3177CC263D20C96 /* PasteboardWriterTests.swift in Sources */,
+				2A10102328A5151B35C060C3 /* PromptBuilder.swift in Sources */,
+				4CE8E952DC7449841FDB989F /* SyncEngine.swift in Sources */,
+				3A1AC9937F2E63E1FFD2581A /* SyncMerge.swift in Sources */,
+				FCB90DDDFEE58F3F23F72749 /* SyncMergeTests.swift in Sources */,
+				7BA4BB72C7F6A74A22C2E94F /* SyncStatus.swift in Sources */,
+				8F5D9A8BFF65FD3D400BC389 /* TestSupport.swift in Sources */,
+				297AD35F938DEBF16A1CD5D4 /* ThumbnailView.swift in Sources */,
+				AE81405FB9DE25214978C6EE /* TimeText.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		190A610D355A30A4E3791B28 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = F49E49372132E8AE05B9F611 /* ShotnoteShare */;
+			targetProxy = 457849E6D781AF6F54863711 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		2F021E7829B15C89D04DC356 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Share/ShotnoteShare.entitlements;
+				INFOPLIST_FILE = Share/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ohjackson.shotnote.share;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		481987220B15D32597E5561B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Mac/Shotnote.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = Mac/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ohjackson.shotnote.mac;
+				PRODUCT_NAME = Shotnote;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		6E9AFCCC7CCAEADCE11A6824 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Phone/Shotnote.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = Phone/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ohjackson.shotnote;
+				PRODUCT_NAME = Shotnote;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		8277FF92892A943F7026E676 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Phone/Shotnote.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = Phone/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ohjackson.shotnote;
+				PRODUCT_NAME = Shotnote;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		95A0E5AC8EB95BA2C68C7749 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ohjackson.shotnote.tests;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		9BA805BEFC12642A1630CF90 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ohjackson.shotnote.tests;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		9D38EB50D913C0F8D46B142B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Mac/Shotnote.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = Mac/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ohjackson.shotnote.mac;
+				PRODUCT_NAME = Shotnote;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		B48658CB946F7223C9D5B350 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Share/ShotnoteShare.entitlements;
+				INFOPLIST_FILE = Share/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ohjackson.shotnote.share;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		E97E620D08BD4D5EEC165B80 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 5UQJWXQTJD;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		EE147DD15B40794DAD66EE3B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 5UQJWXQTJD;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		18CE29EE5C45D1B6D2ACEDD5 /* Build configuration list for PBXProject "Shotnote" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E97E620D08BD4D5EEC165B80 /* Debug */,
+				EE147DD15B40794DAD66EE3B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		2B1539222B6DDCB5789BEA12 /* Build configuration list for PBXNativeTarget "ShotnoteShare" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2F021E7829B15C89D04DC356 /* Debug */,
+				B48658CB946F7223C9D5B350 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		451B4894851061F88E934493 /* Build configuration list for PBXNativeTarget "ShotnoteTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				95A0E5AC8EB95BA2C68C7749 /* Debug */,
+				9BA805BEFC12642A1630CF90 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		7A9B3BBCE41AB7D97383B656 /* Build configuration list for PBXNativeTarget "ShotnotePhone" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8277FF92892A943F7026E676 /* Debug */,
+				6E9AFCCC7CCAEADCE11A6824 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E299A140221032F3751D2EF5 /* Build configuration list for PBXNativeTarget "ShotnoteMac" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				481987220B15D32597E5561B /* Debug */,
+				9D38EB50D913C0F8D46B142B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 9F4668149019AFA00D02477A /* Project object */;
+}
