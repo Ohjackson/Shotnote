@@ -1,0 +1,195 @@
+import AppKit
+import SwiftUI
+
+enum Mailbox: Hashable {
+    case new, sent
+}
+
+private struct Banner: Identifiable {
+    let id = UUID()
+    let count: Int
+    /// 되돌릴 때 복원할 sentAt. 보냄에서 다시 복사한 경우는 비어 있다.
+    let previous: [UUID: Date?]
+}
+
+struct MainView: View {
+    let model: LibraryModel
+
+    @State private var mailbox: Mailbox? = .new
+    // 새 요청은 기본 선택, 보냄은 기본 해제라서 서로 반대 집합을 기억한다.
+    @State private var deselectedNew: Set<UUID> = []
+    @State private var selectedSent: Set<UUID> = []
+    @State private var banner: Banner?
+
+    private var current: Mailbox { mailbox ?? .new }
+
+    private func notes(in mailbox: Mailbox) -> [Note] {
+        model.notes.filter { ($0.sentAt == nil) == (mailbox == .new) }
+    }
+
+    private func isSelected(_ note: Note) -> Bool {
+        current == .new ? !deselectedNew.contains(note.id) : selectedSent.contains(note.id)
+    }
+
+    private var selection: [Note] {
+        notes(in: current).filter(isSelected)
+    }
+
+    var body: some View {
+        NavigationSplitView {
+            List(selection: $mailbox) {
+                Text("새 요청")
+                    .badge(Text("\(notes(in: .new).count)"))
+                    .tag(Mailbox.new)
+                Text("보냄")
+                    .badge(Text("\(notes(in: .sent).count)"))
+                    .tag(Mailbox.sent)
+            }
+            .navigationSplitViewColumnWidth(min: 140, ideal: 170, max: 240)
+            .toolbar(removing: .sidebarToggle)
+        } detail: {
+            VStack(spacing: 0) {
+                list
+                if let banner {
+                    bannerView(banner)
+                }
+                Divider()
+                bottomBar
+            }
+            .navigationTitle("Shotnote")
+            .toolbar {
+                ToolbarItem(placement: .primaryAction) { syncStatus }
+            }
+        }
+        .task(id: banner?.id) {
+            guard banner != nil else { return }
+            try? await Task.sleep(for: .seconds(10))
+            if !Task.isCancelled { banner = nil }
+        }
+    }
+
+    private var syncStatus: some View {
+        TimelineView(.periodic(from: .now, by: 30)) { context in
+            HStack(spacing: 4) {
+                Image(systemName: model.status.symbolName)
+                Text(model.status.macText(lastSyncedAt: model.lastSyncedAt, now: context.date))
+            }
+            .foregroundStyle(.secondary)
+            .padding(.horizontal, 6)
+        }
+    }
+
+    private var list: some View {
+        let selected = selection
+        return List(notes(in: current)) { note in
+            row(note, number: selected.firstIndex { $0.id == note.id }.map { $0 + 1 })
+        }
+        .overlay {
+            if current == .new && notes(in: .new).isEmpty {
+                Text("새 수정 요청이 없습니다")
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .frame(maxHeight: .infinity)
+    }
+
+    private func row(_ note: Note, number: Int?) -> some View {
+        let selected = number != nil
+        return HStack(alignment: .top, spacing: 12) {
+            Toggle("선택", isOn: Binding(get: { selected }, set: { _ in toggle(note) }))
+                .toggleStyle(.checkbox)
+                .labelsHidden()
+            ThumbnailView(
+                url: model.store.imageURL(for: note),
+                size: selected ? CGSize(width: 84, height: 128) : CGSize(width: 40, height: 62)
+            )
+            if let number {
+                Text("\(number)")
+                    .font(.headline)
+                    .monospacedDigit()
+            }
+            VStack(alignment: .leading, spacing: 4) {
+                Text(note.comment)
+                Text(TimeText.string(for: note.createdAt))
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(.vertical, 4)
+        .contentShape(.rect)
+        .onTapGesture { toggle(note) }
+        .contextMenu {
+            Button("삭제", role: .destructive) { model.delete(note.id) }
+        }
+    }
+
+    private func bannerView(_ banner: Banner) -> some View {
+        HStack {
+            Label("\(banner.count)개를 복사했습니다. 채팅에 붙여넣으세요.", systemImage: "checkmark.circle.fill")
+            Spacer()
+            if !banner.previous.isEmpty {
+                Button("되돌리기") {
+                    model.setSentAt(banner.previous)
+                    self.banner = nil
+                }
+            }
+        }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 8)
+        .background(.green.opacity(0.2))
+    }
+
+    private var bottomBar: some View {
+        let count = selection.count
+        return HStack {
+            Text("\(count)개 선택")
+            Spacer()
+            Button("파일 경로로 복사") { copy(asPaths: true) }
+                .disabled(count == 0)
+            Button("채팅용으로 복사") { copy(asPaths: false) }
+                .buttonStyle(.borderedProminent)
+                .keyboardShortcut("c", modifiers: .command)
+                .disabled(count == 0)
+        }
+        .padding(12)
+    }
+
+    private func toggle(_ note: Note) {
+        if current == .new {
+            deselectedNew.formSymmetricDifference([note.id])
+        } else {
+            selectedSent.formSymmetricDifference([note.id])
+        }
+    }
+
+    private func copy(asPaths: Bool) {
+        let chosen = selection
+        guard !chosen.isEmpty else { return }
+        let items = chosen.map { PasteboardWriter.Item(comment: $0.comment, imageURL: model.store.imageURL(for: $0)) }
+        let writer = PasteboardWriter()
+        do {
+            if asPaths {
+                try writer.writePaths(items, to: .general)
+            } else {
+                try writer.writeForChat(items, to: .general)
+            }
+        } catch {
+            NSSound.beep()
+            return
+        }
+
+        var previous: [UUID: Date?] = [:]
+        if current == .new {
+            let now = Date.now.millisecondPrecision
+            var sent: [UUID: Date?] = [:]
+            for note in chosen {
+                previous.updateValue(note.sentAt, forKey: note.id)
+                sent.updateValue(now, forKey: note.id)
+                selectedSent.remove(note.id)
+            }
+            model.setSentAt(sent)
+        }
+        banner = Banner(count: chosen.count, previous: previous)
+    }
+}
