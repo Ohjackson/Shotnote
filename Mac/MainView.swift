@@ -7,9 +7,10 @@ enum Mailbox: Hashable {
 
 private struct Banner: Identifiable {
     let id = UUID()
-    let count: Int
+    let message: String
+    var isError = false
     /// 되돌릴 때 복원할 sentAt. 보냄에서 다시 복사한 경우는 비어 있다.
-    let previous: [UUID: Date?]
+    var previous: [UUID: Date?] = [:]
 }
 
 struct MainView: View {
@@ -20,6 +21,8 @@ struct MainView: View {
     @State private var deselectedNew: Set<UUID> = []
     @State private var selectedSent: Set<UUID> = []
     @State private var banner: Banner?
+    @State private var isPasting = false
+    @AppStorage("chatApp") private var chatApp = ChatApp.claude
 
     private var current: Mailbox { mailbox ?? .new }
 
@@ -126,7 +129,7 @@ struct MainView: View {
 
     private func bannerView(_ banner: Banner) -> some View {
         HStack {
-            Label("\(banner.count)개를 복사했습니다. 채팅에 붙여넣으세요.", systemImage: "checkmark.circle.fill")
+            Label(banner.message, systemImage: banner.isError ? "exclamationmark.triangle.fill" : "checkmark.circle.fill")
             Spacer()
             if !banner.previous.isEmpty {
                 Button("되돌리기") {
@@ -137,7 +140,7 @@ struct MainView: View {
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 8)
-        .background(.green.opacity(0.2))
+        .background((banner.isError ? Color.orange : .green).opacity(0.2))
     }
 
     private var bottomBar: some View {
@@ -148,9 +151,19 @@ struct MainView: View {
             Button("파일 경로로 복사") { copy(asPaths: true) }
                 .disabled(count == 0)
             Button("채팅용으로 복사") { copy(asPaths: false) }
-                .buttonStyle(.borderedProminent)
                 .keyboardShortcut("c", modifiers: .command)
                 .disabled(count == 0)
+            Picker("넣을 앱", selection: $chatApp) {
+                ForEach(ChatApp.allCases) { Text($0.name).tag($0) }
+            }
+            .pickerStyle(.segmented)
+            .labelsHidden()
+            .fixedSize()
+            .disabled(isPasting)
+            Button("채팅에 넣기") { pasteIntoChat() }
+                .buttonStyle(.borderedProminent)
+                .help("\(chatApp.name) 입력창에 붙여넣습니다")
+                .disabled(count == 0 || isPasting)
         }
         .padding(12)
     }
@@ -166,7 +179,7 @@ struct MainView: View {
     private func copy(asPaths: Bool) {
         let chosen = selection
         guard !chosen.isEmpty else { return }
-        let items = chosen.map { PasteboardWriter.Item(comment: $0.comment, imageURL: model.store.imageURL(for: $0)) }
+        let items = items(for: chosen)
         let writer = PasteboardWriter()
         do {
             if asPaths {
@@ -178,9 +191,35 @@ struct MainView: View {
             NSSound.beep()
             return
         }
+        finish(chosen, message: "\(chosen.count)개를 복사했습니다. 채팅에 붙여넣으세요.")
+    }
 
+    private func pasteIntoChat() {
+        let chosen = selection
+        guard !chosen.isEmpty, !isPasting else { return }
+        isPasting = true
+        let app = chatApp
+        Task {
+            defer { isPasting = false }
+            do {
+                try await ChatPaster().paste(items(for: chosen), into: app)
+                finish(chosen, message: "\(app.name)에 \(chosen.count)개를 넣었습니다.")
+            } catch let failure as ChatPaster.Failure {
+                banner = Banner(message: failure.message, isError: true)
+            } catch {
+                NSSound.beep()
+            }
+        }
+    }
+
+    private func items(for notes: [Note]) -> [PasteboardWriter.Item] {
+        notes.map { PasteboardWriter.Item(comment: $0.comment, imageURL: model.store.imageURL(for: $0)) }
+    }
+
+    /// 새 요청이면 보냄으로 옮기고 결과를 알린다.
+    private func finish(_ chosen: [Note], message: String) {
         var previous: [UUID: Date?] = [:]
-        if current == .new {
+        if chosen.contains(where: { $0.sentAt == nil }) {
             let now = Date.now.millisecondPrecision
             var sent: [UUID: Date?] = [:]
             for note in chosen {
@@ -190,6 +229,6 @@ struct MainView: View {
             }
             model.setSentAt(sent)
         }
-        banner = Banner(count: chosen.count, previous: previous)
+        banner = Banner(message: message, previous: previous)
     }
 }

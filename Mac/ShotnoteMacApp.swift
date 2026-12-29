@@ -9,7 +9,7 @@ struct ShotnoteMacApp: App {
     var body: some Scene {
         Window("Shotnote", id: "main") {
             MainView(model: model)
-                .frame(minWidth: 620, minHeight: 420)
+                .frame(minWidth: 720, minHeight: 420)
                 .task { model.activate() }
                 .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
                     model.activate()

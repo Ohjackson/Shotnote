@@ -30,6 +30,7 @@
 		5A099445DCB757E570A711F7 /* NoteStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D629EE074A09C718BEFC932 /* NoteStoreTests.swift */; };
 		5D85B6A1D9A874653F4B6580 /* PromptBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88F4093D4037496AFE26F471 /* PromptBuilder.swift */; };
 		5DB19E7CC460DD7332D88A84 /* ImageCodec.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E9237675CEA7FDFAE8B7C7B /* ImageCodec.swift */; };
+		62F52A83B7C038DB2B6E608E /* ChatPaster.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D6110318DB7501087306957 /* ChatPaster.swift */; };
 		63F99D5C11FBC72CCE107B8C /* FormattingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF131EACE570E18F6076F45F /* FormattingTests.swift */; };
 		651CB62F1F0F1DE0ABD69717 /* ShotnoteShare.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 988CF649783E72BADF09B4C6 /* ShotnoteShare.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		66B7766B960B5689D6CC73E2 /* SyncStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64F687CFA5025512057DE15C /* SyncStatus.swift */; };
@@ -125,6 +126,7 @@
 		96AA709EC8BE8AB490016C21 /* AppEnvironment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppEnvironment.swift; sourceTree = "<group>"; };
 		96ECE5F8F51648897CADDBAF /* ShotnoteMac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ShotnoteMac.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		988CF649783E72BADF09B4C6 /* ShotnoteShare.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = ShotnoteShare.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		9D6110318DB7501087306957 /* ChatPaster.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatPaster.swift; sourceTree = "<group>"; };
 		9EDEF913D93E8970A5E320AA /* SyncMerge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncMerge.swift; sourceTree = "<group>"; };
 		A2ABFCE9EF0496C9C493C42F /* TestSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestSupport.swift; sourceTree = "<group>"; };
 		AF6DD0A4B4ADC22EECE95A44 /* Shotnote.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Shotnote.entitlements; sourceTree = "<group>"; };
@@ -157,6 +159,7 @@
 			isa = PBXGroup;
 			children = (
 				2E5BE5ACBDC0C5835C2F84C9 /* Assets.xcassets */,
+				9D6110318DB7501087306957 /* ChatPaster.swift */,
 				1258AF4E3DC87D329096F04D /* Info.plist */,
 				E741E1A0A46E10F2453640BA /* MainView.swift */,
 				B4F0C09086092B5CC767FEE3 /* PasteboardWriter.swift */,
@@ -415,6 +418,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				14954240F6E2F2184C9AF099 /* AppEnvironment.swift in Sources */,
+				62F52A83B7C038DB2B6E608E /* ChatPaster.swift in Sources */,
 				FD98FBF0BFD19F42651748E8 /* ComposeView.swift in Sources */,
 				FD95582901DAD73F19C1636A /* ImageCodec.swift in Sources */,
 				D44838401625F18C23289308 /* LibraryModel.swift in Sources */,
