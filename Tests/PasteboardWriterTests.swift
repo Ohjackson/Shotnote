@@ -35,6 +35,20 @@ struct PasteboardWriterTests {
         #expect(written[1].string(forType: .string) == nil)
     }
 
+    @Test func imagesAndTextCanBeWrittenSeparately() throws {
+        let pasteboard = pasteboard()
+        defer { pasteboard.releaseGlobally() }
+        let items = try items()
+        try writer.writeImages(items, to: pasteboard)
+        #expect(pasteboard.pasteboardItems?.count == 2)
+        #expect(pasteboard.pasteboardItems?.allSatisfy { $0.string(forType: .string) == nil } == true)
+
+        try writer.writeText(items, to: pasteboard)
+        #expect(pasteboard.pasteboardItems?.count == 1)
+        #expect(pasteboard.string(forType: .fileURL) == nil)
+        #expect(pasteboard.string(forType: .string) == PromptBuilder.chat(comments: ["하나", "둘"]))
+    }
+
     @Test func pathCopyHasTextOnly() throws {
         let pasteboard = pasteboard()
         defer { pasteboard.releaseGlobally() }
