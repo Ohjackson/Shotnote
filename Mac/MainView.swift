@@ -13,6 +13,21 @@ private struct Banner: Identifiable {
     var previous: [UUID: Date?] = [:]
 }
 
+/// 확인 창을 띄운 순간의 대상. 그 사이 동기화로 들어온 항목은 지우지 않는다.
+private struct DeletionRequest {
+    let ids: [UUID]
+    /// 목록 전체를 지울 때만 목록 이름이 있다.
+    var mailboxName: String?
+
+    var title: String {
+        if let mailboxName {
+            "「\(mailboxName)」 \(ids.count)개를 모두 삭제할까요?"
+        } else {
+            "\(ids.count)개를 삭제할까요?"
+        }
+    }
+}
+
 struct MainView: View {
     let model: LibraryModel
 
@@ -22,6 +37,7 @@ struct MainView: View {
     @State private var selectedSent: Set<UUID> = []
     @State private var banner: Banner?
     @State private var isPasting = false
+    @State private var deletion: DeletionRequest?
     @AppStorage("chatApp") private var chatApp = ChatApp.claude
 
     private var current: Mailbox { mailbox ?? .new }
@@ -63,6 +79,16 @@ struct MainView: View {
             .toolbar {
                 ToolbarItem(placement: .primaryAction) { syncStatus }
             }
+        }
+        .alert(
+            deletion?.title ?? "",
+            isPresented: Binding(get: { deletion != nil }, set: { if !$0 { deletion = nil } }),
+            presenting: deletion
+        ) { request in
+            Button(request.mailboxName == nil ? "삭제" : "모두 삭제", role: .destructive) { delete(request) }
+            Button("취소", role: .cancel) {}
+        } message: { _ in
+            Text("아이폰에서도 삭제되며 되돌릴 수 없습니다.")
         }
         .task(id: banner?.id) {
             guard banner != nil else { return }
@@ -123,7 +149,7 @@ struct MainView: View {
         .contentShape(.rect)
         .onTapGesture { toggle(note) }
         .contextMenu {
-            Button("삭제", role: .destructive) { model.delete(note.id) }
+            Button("삭제", role: .destructive) { deletion = DeletionRequest(ids: [note.id]) }
         }
     }
 
@@ -145,8 +171,17 @@ struct MainView: View {
 
     private var bottomBar: some View {
         let count = selection.count
+        let canDelete = !notes(in: current).isEmpty && !isPasting
         return HStack {
             Text("\(count)개 선택")
+            Button(role: .destructive) { requestDeletion() } label: {
+                Label("삭제", systemImage: "trash")
+                    .labelStyle(.iconOnly)
+                    .foregroundStyle(canDelete ? AnyShapeStyle(.red) : AnyShapeStyle(.tertiary))
+            }
+            .keyboardShortcut(.delete, modifiers: .command)
+            .help(count == 0 ? "목록 전체 삭제" : "선택한 항목 삭제")
+            .disabled(!canDelete)
             Spacer()
             Button("파일 경로로 복사") { copy(asPaths: true) }
                 .disabled(count == 0)
@@ -174,6 +209,28 @@ struct MainView: View {
         } else {
             selectedSent.formSymmetricDifference([note.id])
         }
+    }
+
+    /// 선택한 항목이 없으면 보고 있는 목록 전체가 대상이다.
+    private func requestDeletion() {
+        let chosen = selection
+        if chosen.isEmpty {
+            let all = notes(in: current)
+            guard !all.isEmpty else { return }
+            deletion = DeletionRequest(ids: all.map(\.id), mailboxName: current == .new ? "새 요청" : "보냄")
+        } else {
+            deletion = DeletionRequest(ids: chosen.map(\.id))
+        }
+    }
+
+    private func delete(_ request: DeletionRequest) {
+        let count = model.delete(request.ids)
+        deselectedNew.subtract(request.ids)
+        selectedSent.subtract(request.ids)
+        let failed = request.ids.count - count
+        banner = failed == 0
+            ? Banner(message: "\(count)개를 삭제했습니다.")
+            : Banner(message: "\(failed)개를 삭제하지 못했습니다.", isError: true)
     }
 
     private func copy(asPaths: Bool) {

@@ -34,8 +34,18 @@ final class LibraryModel {
     }
 
     func delete(_ id: UUID) {
-        try? store.delete(id)
+        delete([id])
+    }
+
+    /// 실제로 지운 개수를 돌려준다.
+    @discardableResult
+    func delete(_ ids: [UUID]) -> Int {
+        var count = 0
+        for id in ids where (try? store.delete(id)) != nil {
+            count += 1
+        }
         storeChanged()
+        return count
     }
 
     func setSentAt(_ values: [UUID: Date?]) {
